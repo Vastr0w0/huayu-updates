@@ -1,16 +1,40 @@
 # 画屿
 
-在 Android 手机上整理本地图片，按角色浏览收藏。0.2.0 加入小米妙享背屏应用卡，需借助第三方背屏卡片桥和 Shizuku，尚待小米 17 Pro Max 澎湃 OS 4.0.10 实机验证。
+在 Android 手机上整理本地图片，按角色浏览收藏。画屿 0.3.0 加入离线识图和图集拾光原帖匹配。仅供个人非商业使用。
 
 [下载安装包](https://github.com/Vastr0w0/huayu-updates/releases/latest) · [检查更新清单](https://github.com/Vastr0w0/huayu-updates/releases/latest/download/latest.json)
 
+## 为已关联的图片补角色名
+
+[下载画屿 0.3.0 APK](https://github.com/Vastr0w0/huayu-updates/releases/download/v0.3.0/huayu-v0.3.0.apk)。已安装 0.1.1 或 0.2.0 可直接覆盖。请勿卸载或清除应用数据。无需重新下载图片、重新关联目录或重新绑定卡片。只有配置第三方背屏卡片桥才涉及 Shizuku。
+
+1. 打开「图鉴 → 全部 → 识别角色 → 鸣潮 · 离线识图」。混合图库建议先「多选 → 识别所选图片」。识图会跳过有角色名和已隐藏的图片，请保持应用在前台。
+2. 在「核对角色」里按人物看图。较有把握的候选已勾选。轻点可改选，长按看大图，点「确认」才保存到画屿。保存后可在「图鉴 → 角色」查看。原图和文件名保持不变。
+3. 如需撤销，点图鉴右上角的识别按钮，选择「撤销上次角色识别」。只在本次运行中保留最近八次识别或批量归类操作。重要收藏建议先在设置中「导出标签与手账」。
+4. 可在「识别角色 → 按原帖整理」中打开一组图，多选同一人物，点「归类」填一次名字。同一帖可能包含不同人物。
+
+### 两项可选功能
+
+- **扩展识图**。从 [Haruka 模型页](https://huggingface.co/Smashinfries/haruka-tagger-onnx-mobile/tree/d53af495a46bcda0c3b044aee36f631f3f680bcf) 下载 `haruka-tagger-quint8-mobile.onnx`，约 210 MB。留出至少 500 MB 空间。在「识别角色 → 导入扩展模型」中选中原文件，校验后点「扩展识图」。可识别《明日方舟》和《鸣潮》的部分角色，未翻译的名字可能以英文显示。
+- **匹配图集拾光标题**。需要同一手机上的图集拾光 0.3.2 和保留的下载历史。请覆盖升级，勿先卸载。打开「识别角色 → 匹配图集拾光标题 → 去图集拾光匹配」，确认后点「发送到画屿」。两端校验对方签名。仅在本机交换所选图片的内容指纹、平台、作品号、序号和匹配的标题。标题仅在本次运行中提供线索，不导入下载链接或原图。标题缺失或包含多人时可手动挑选。
+
+### 识别范围和许可
+
+画屿在本机推理，无需上传图片。内置模型覆盖 56 位《鸣潮》角色，适合单人图。新角色、其他作品、多人画面和二创可能漏识别或误判，请保存前核对。
+
+- 内置 [ABCwewe / wuwa_playable_character_identifier](https://huggingface.co/ABCwewe/wuwa_playable_character_identifier/tree/71bdf5e6df7843d3400def22947a4e8ae14be7e6) 3.7 mnv4s_384 FP32。采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 许可。权重未修改，配套原型、阈值和标签转换为二进制，画屿实现预处理与筛选。仅供个人非商业使用。
+- [Haruka Tagger](https://huggingface.co/KaraKaraWitch/haruka-tagger) 由 KaraKaraWitch 制作，Smashinfries 转换为移动版。Apache 2.0 许可。标签已筛选、分组并补充中文名，扩展权重另行下载。[ONNX Runtime Android](https://github.com/microsoft/onnxruntime/tree/v1.24.3) 采用 MIT 许可，相关声明随 APK 提供。
+- 游戏和角色归原权利人所有。画屿为非官方项目，未获游戏厂商或模型作者背书。
+
 ## 添加背屏应用卡
 
-直接安装 [画屿 APK](https://github.com/Vastr0w0/huayu-updates/releases/download/v0.2.0/huayu-v0.2.0.apk)。首次使用无需装旧版，0.1.1 可覆盖升级。主屏功能独立可用。画屿不会自行注册系统卡片或替你修改背屏。
+以下为首次设置步骤。小米 17 Pro Max 澎湃 OS 4.0.10 的卡片绑定与触控仍待真机验证。
+
+直接安装 [画屿 APK](https://github.com/Vastr0w0/huayu-updates/releases/download/v0.3.0/huayu-v0.3.0.apk)。首次使用无需装旧版。主屏功能独立可用。画屿不会自行注册系统卡片或替你修改背屏。
 
 1. 在「设置 → 妙享背屏 → AI 生成应用卡」输入「做一张名为画屿的计数卡」，生成并应用一次。记住系统里的实际卡名。
 2. 安装 [背屏卡片桥 1.5.1](https://github.com/finall1008/rear-card-bridge/releases/tag/v1.5.1) 和 [Shizuku](https://shizuku.rikka.app/zh-hans/guide/setup/)。卡片桥 1.5.1 要求 Android 15 以上。按指南启动 Shizuku，在卡片桥的「设置与关于」选择「Shizuku 载体写入」并授权。该权限能修改系统卡片资源，请仅在信任该工具时授权。
-3. 在画屿导入图片，点画框上的小屏幕图标加入精选，也可以在图鉴批量选择。进入「背屏」，点「开启共享并发送」，在卡片桥导入画屿模块。若未打开卡片桥，可在桥内手动导入 [huayu-card.zip](https://github.com/Vastr0w0/huayu-updates/releases/download/v0.2.0/huayu-card.zip)，无需解压。此 ZIP 和画屿内置文件相同，仍需开启共享。
+3. 在画屿导入图片，点画框上的小屏幕图标加入精选，也可以在图鉴批量选择。进入「背屏」，点「开启共享并发送」，在卡片桥导入画屿模块。若未打开卡片桥，可在桥内手动导入 [huayu-card.zip](https://github.com/Vastr0w0/huayu-updates/releases/download/v0.3.0/huayu-card.zip)，无需解压。此 ZIP 和画屿内置文件相同，仍需开启共享。
 4. 在卡片桥打开画屿，点「写入到背屏载体」。**只选择第一步新建的专用卡。写入会覆盖该卡片的本地资源，不会备份。** 找不到时确认已应用过该卡，再点「重新扫描」。参见[卡片桥的写入提示](https://github.com/finall1008/rear-card-bridge/blob/v1.5.1/app/src/main/java/dev/finall/rearcardbridge/ui/BridgeScreen.kt#L240-L247)。
 5. 回到系统「妙享背屏」，将这张卡从背屏移除，找到原卡名重新点「应用」。点亮背屏，上滑从应用卡列表打开它。卡片桥显示已保存仅表示完成导入。详见[写入后的系统步骤](https://github.com/finall1008/rear-card-bridge/blob/v1.5.1/app/src/main/java/dev/finall/rearcardbridge/BridgeViewModel.kt#L657-L664)。
 
@@ -37,7 +61,7 @@
 ## 数据与更新
 
 - 关联文件夹只保存索引，原图保留在原位置。一次关联一个文件夹，换目录时旧目录独有图片移出画屿。
-- 选图和分享导入会在应用内部保留副本。完全相同的内容合并显示，近似图给出参考。角色建议来自名称、目录、词表和已确认的相近图片，不能通用识别任意二创人物。
+- 选图和分享导入会在应用内部保留副本。完全相同的内容合并显示，近似图给出参考。自动整理会参考名称、目录、词表和已确认的相近图片。按需点击「识别角色」才会启动模型。
 - 设置可导出标签、精选、构图与手账 JSON。备份不含原图。清除应用数据或卸载前，请自行保留原文件和备份。恢复备份会合并标签，也会应用其中的背屏精选选择。
 - 图片处理在本地完成。手动检查更新时访问 GitHub，校验版本、包名、大小、摘要和签名后交由系统安装器确认。同一签名的新版可覆盖升级。
 
